@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm Action</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="icon" id="icon">⚠️</div>
+    <h1 class="title" id="title">Bạn có chắc không?</h1>
+    <p class="subtitle" id="subtitle">Hành động này không thể hoàn tác. Vui lòng xác nhận lựa chọn của bạn.</p>
+
+    <div class="btn-group" id="btn-group">
+      <button class="btn btn-no" id="btn-no" onclick="handleNo()">
+        <span class="btn-icon">✕</span>
+        Không
+      </button>
+      <button class="btn btn-yes" id="btn-yes" onclick="handleYes()">
+        <span class="btn-icon">✓</span>
+        Có
+      </button>
+    </div>
+
+    <div class="result" id="result"></div>
+
+    <button class="reset-btn" id="reset-btn" onclick="handleReset()" style="display:none">
+      ↩ Thử lại
+    </button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

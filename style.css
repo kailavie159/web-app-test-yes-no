@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #0d0d0f;
+  --surface:   #16161a;
+  --border:    #2a2a32;
+  --text:      #e8e8f0;
+  --muted:     #7a7a90;
+  --yes:       #22c55e;
+  --yes-glow:  rgba(34, 197, 94, 0.25);
+  --no:        #ef4444;
+  --no-glow:   rgba(239, 68, 68, 0.25);
+  --radius:    20px;
+}
+
+body {
+  font-family: 'Sora', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 20% 20%, rgba(99,102,241,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(34,197,94,0.05) 0%, transparent 60%);
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 48px 40px 40px;
+  max-width: 460px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.5);
+  animation: slideUp 0.45s cubic-bezier(.22,1,.36,1) both;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── ICON ── */
+.icon {
+  font-size: 52px;
+  line-height: 1;
+  margin-bottom: 24px;
+  display: block;
+  transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* ── TEXT ── */
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  transition: color 0.3s;
+}
+
+.subtitle {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 36px;
+}
+
+/* ── BUTTONS ── */
+.btn-group {
+  display: flex;
+  gap: 14px;
+}
+
+.btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.btn:active::after { opacity: 0.08; }
+
+.btn-icon {
+  font-size: 1.1rem;
+}
+
+/* NO button */
+.btn-no {
+  background: rgba(239,68,68,0.12);
+  color: var(--no);
+  border: 1px solid rgba(239,68,68,0.25);
+}
+
+.btn-no:hover {
+  background: var(--no);
+  color: #fff;
+  box-shadow: 0 8px 24px var(--no-glow);
+  transform: translateY(-2px);
+}
+
+/* YES button */
+.btn-yes {
+  background: var(--yes);
+  color: #fff;
+  border: 1px solid transparent;
+  box-shadow: 0 4px 16px var(--yes-glow);
+}
+
+.btn-yes:hover {
+  background: #16a34a;
+  box-shadow: 0 8px 28px var(--yes-glow);
+  transform: translateY(-2px);
+}
+
+.btn:active { transform: translateY(0) scale(0.98); }
+
+/* ── RESULT ── */
+.result {
+  margin-top: 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  min-height: 28px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.result.show {
+  opacity: 1;
+  transform: none;
+}
+
+.result.yes-result { color: var(--yes); }
+.result.no-result  { color: var(--no); }
+
+/* ── RESET ── */
+.reset-btn {
+  margin-top: 18px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.85rem;
+  padding: 9px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.reset-btn:hover {
+  color: var(--text);
+  border-color: var(--muted);
+  transform: translateY(-1px);
+}
+
+/* ── DISABLED STATE ── */
+.btn.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 400px) {
+  .card { padding: 36px 24px 32px; }
+  .btn-group { flex-direction: column; }
+  .title { font-size: 1.35rem; }
+}
